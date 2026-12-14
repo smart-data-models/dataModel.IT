@@ -1,52 +1,145 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/ServiceComponent/swagger.yaml
+info:
+  title: ServiceComponent
+  description: Component (packaged software, for instance, a container) of a service deployed in the Cloud-Edge-IoT continuum, which runs on top of an InfrastructureElement.
+  version: 0.0.1
+externalDocs:
+  description: ServiceComponent data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/ServiceComponent
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getServiceComponentEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ServiceComponent
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ServiceComponent'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/ServiceComponent/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Service:WebApp01:Component:Backend
+                    type: ServiceComponent
+                    infrastructureElement: urn:ngsi-ld:InfrastructureElement:Cloud:00155dc09474
+                    service: urn:ngsi-ld:Service:WebApp01
+                    serviceComponentStatus: Starting
+                    infrastructureElementRequirements: urn:ngsi-ld:Service:WebApp01:Component:Backend:InfrastructureElementRequirements
+                    containerImage: ravaga/webapp-backend:1.5.1
+                    cliArgs:
+                    - key: -app-env
+                      value: production
+                    - key: -db-url
+                      value: http://db-svc.default.svc.cluster.local:27017
+                    envVars:
+                    - key: APP_ENV
+                      value: production
+                    - key: DB_URL
+                      value: http://db-svc.default.svc.cluster.local:27017
+                    networkPorts:
+                    - urn:ngsi-ld:Service:WebApp01:Component:Backend:NetworkPort:01
+                    - urn:ngsi-ld:Service:WebApp01:Component:Backend:NetworkPort:02
+                    persistentStorage:
+                    - urn:ngsi-ld:Service:WebApp01:Component:Backend:PersistentStorage:01
+                    - urn:ngsi-ld:Service:WebApp01:Component:Backend:PersistentStorage:02
+                    isJob: false
+                    overlayNetworkIP: 10.0.0.15
+                    currentCpuUsage: 0.25
+                    currentMemoryUsage: 512
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/ServiceComponent/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Service:WebApp01:Component:Backend
+                    type: ServiceComponent
+                    infrastructureElement:
+                      type: Relationship
+                      object: urn:ngsi-ld:InfrastructureElement:Cloud:00155dc09474
+                    service:
+                      type: Relationship
+                      object: urn:ngsi-ld:Service:WebApp01
+                    serviceComponentStatus:
+                      type: Property
+                      value: Starting
+                    infrastructureElementRequirements:
+                      type: Relationship
+                      object: urn:ngsi-ld:Service:WebApp01:Component:Backend:InfrastructureElementRequirements
+                    containerImage:
+                      type: Property
+                      value: ravaga/webapp-backend:1.5.1
+                    cliArgs:
+                      type: Property
+                      value:
+                      - key: -app-env
+                        value: production
+                      - key: -db-url
+                        value: http://db-svc.default.svc.cluster.local:27017
+                    envVars:
+                      type: Property
+                      value:
+                      - key: APP_ENV
+                        value: production
+                      - key: DB_URL
+                        value: http://db-svc.default.svc.cluster.local:27017
+                    networkPorts:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Service:WebApp01:Component:Backend:NetworkPort:01
+                      - urn:ngsi-ld:Service:WebApp01:Component:Backend:NetworkPort:02
+                    persistentStorage:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Service:WebApp01:Component:Backend:PersistentStorage:01
+                      - urn:ngsi-ld:Service:WebApp01:Component:Backend:PersistentStorage:02
+                    isJob:
+                      type: Property
+                      value: false
+                    overlayNetworkIP:
+                      type: Property
+                      value: 10.0.0.15
+                    currentCpuUsage:
+                      type: Property
+                      value: 0.25
+                      unit: Cores
+                    currentMemoryUsage:
+                      type: Property
+                      value: 512
+                      unit: Megabytes
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
 components:
   schemas:
     ServiceComponent:
-      $ref: "https://smart-data-models.github.io/dataModel.IT/ServiceComponent/model.yaml#ServiceComponent"
-info:
-  description: |
-    Component (packaged software, for instance, a container) of a service deployed in the Cloud-Edge-IoT continuum, which runs on top of an InfrastructureElement.
-  title: ServiceComponent
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ServiceComponent
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/ServiceComponent/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/ServiceComponent/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.IT/ServiceComponent/model.yaml#/ServiceComponent

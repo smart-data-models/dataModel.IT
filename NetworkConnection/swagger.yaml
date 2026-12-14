@@ -1,52 +1,85 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/NetworkConnection/swagger.yaml
+info:
+  title: NetworkConnection
+  description: Data model for a Network connection among two ServiceComponents
+  version: 0.0.1
+externalDocs:
+  description: NetworkConnection data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/NetworkConnection
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getNetworkConnectionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - NetworkConnection
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/NetworkConnection'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/NetworkConnection/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:NetworkConnection:01
+                    type: NetworkConnection
+                    linkFrom: urn:ngsi-ld:Service:01:Component:01
+                    linkTo: urn:ngsi-ld:Service:WebApp01:Component:Backend
+                    networkPorts:
+                    - urn:ngsi-ld:Service:WebApp01:Component:Backend:NetworkPort:Backend
+                    status: Up
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/NetworkConnection/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:NetworkConnection:01
+                    type: NetworkConnection
+                    linkFrom:
+                      type: Relationship
+                      object: urn:ngsi-ld:Service:01:Component:01
+                    linkTo:
+                      type: Relationship
+                      object: urn:ngsi-ld:Service:WebApp01:Component:Backend
+                    networkPorts:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Service:WebApp01:Component:Backend:NetworkPort:Backend
+                    status:
+                      type: Property
+                      value: Up
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
 components:
   schemas:
     NetworkConnection:
-      $ref: "https://smart-data-models.github.io/dataModel.IT/NetworkConnection/model.yaml#NetworkConnection"
-info:
-  description: |
-    Data model for a Network connection among two ServiceComponents
-  title: NetworkConnection
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - NetworkConnection
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/NetworkConnection/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/NetworkConnection/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.IT/NetworkConnection/model.yaml#/NetworkConnection

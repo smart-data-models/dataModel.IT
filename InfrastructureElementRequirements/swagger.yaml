@@ -1,52 +1,126 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/InfrastructureElementRequirements/swagger.yaml
+info:
+  title: InfrastructureElementRequirements
+  description: Computing requirements that must accomplish an InfrastructureElement to run a certain ServiceComponent on it.
+  version: 0.0.1
+externalDocs:
+  description: InfrastructureElementRequirements data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/InfrastructureElementRequirements
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getInfrastructureElementRequirementsEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - InfrastructureElementRequirements
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/InfrastructureElementRequirements'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/InfrastructureElementRequirements/examples/example.jsonld'
+                  value:
+                  - id: Service:01:Component:01:InfrastructureElementRequirements
+                    type: InfrastructureElementRequirements
+                    requiredCpuUsage: 0.2
+                    requiredMemoryUsage: 4096
+                    cpuArchitecture: AMD64
+                    diskType: SSD
+                    gpu: true
+                    realTimeCapable: false
+                    greenEnergyRatio: 0.75
+                    energyEfficiencyRatio: 0.8
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - -0.3411743020092746
+                          - 39.48103451588121
+                        - - -0.3411743020092746
+                          - 39.4103451588121
+                        - - -0.3411743020092746
+                          - 39.48103451588121
+                        - - -0.3411743020092746
+                          - 39.48103451588121
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/InfrastructureElementRequirements/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Service:01:Component:01:InfrastructureElementRequirements
+                    type: InfrastructureElementRequirements
+                    infrastructureElement:
+                      type: Relationship
+                      object: urn:ngsi-ld:InfrastructureElement:001
+                    requiredCpuUsage:
+                      type: Property
+                      value: 0.2
+                    requiredMemoryUsage:
+                      type: Property
+                      value: 4096
+                    cpuArchitecture:
+                      type: Property
+                      value: AMD64
+                    gpu:
+                      type: Property
+                      value: true
+                    diskType:
+                      type: Property
+                      value: SSD
+                    realTimeCapable:
+                      type: Property
+                      value: true
+                    greenEnergyRatio:
+                      type: Property
+                      value: 0.75
+                    energyEfficiencyRatio:
+                      type: Property
+                      value: 0.8
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -0.3411743020092746
+                            - 39.48103451588121
+                          - - -0.3411743020092746
+                            - 39.4103451588121
+                          - - -0.3411743020092746
+                            - 39.48103451588121
+                          - - -0.3411743020092746
+                            - 39.48103451588121
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
 components:
   schemas:
     InfrastructureElementRequirements:
-      $ref: "https://smart-data-models.github.io/dataModel.IT/InfrastructureElementRequirements/model.yaml#InfrastructureElementRequirements"
-info:
-  description: |
-    Computing requirements that must accomplish an InfrastructureElement to run a certain ServiceComponent on it.
-  title: InfrastructureElementRequirements
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - InfrastructureElementRequirements
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/InfrastructureElementRequirements/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/InfrastructureElementRequirements/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.IT/InfrastructureElementRequirements/model.yaml#/InfrastructureElementRequirements

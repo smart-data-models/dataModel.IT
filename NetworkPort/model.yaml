@@ -1,5 +1,5 @@
 NetworkPort:
-  description: Network port exposed by a ServiceComponent.
+  description: Network port exposed by a ServiceComponent
   properties:
     address:
       description: The mailing address
@@ -308,7 +308,7 @@ NetworkPort:
       x-ngsi:
         type: Property
     number:
-      description: Number of the network port.
+      description: Number of the network port
       type: number
       x-ngsi:
         type: Property
@@ -335,7 +335,7 @@ NetworkPort:
       x-ngsi:
         type: Property
     protocol:
-      description: Protocol of the network port. Enum:'TCP', 'UDP', 'SCTP'
+      description: Protocol of the network port. Enum:'TCP, UDP, CTP'
       enum:
         - TCP
         - UDP
@@ -374,7 +374,7 @@ NetworkPort:
     - protocol
   type: object
   x-derived-from: ''
-  x-disclaimer: Redistribution and use in source and binary forms...
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.IT/blob/master/NetworkPort/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.ITinfrastructure/NetworkPort/schema.json
   x-model-tags: ''

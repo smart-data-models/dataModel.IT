@@ -1,52 +1,83 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/ServiceType/swagger.yaml
+info:
+  title: ServiceType
+  description: Catalogued service that can be deployed in the Cloud-Edge-IoT continuum.
+  version: 0.0.1
+externalDocs:
+  description: ServiceType data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/ServiceType
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getServiceTypeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ServiceType
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ServiceType'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/ServiceType/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ServiceType:Orion-LD
+                    type: ServiceType
+                    name: Orion-LD
+                    description: Context Broker and CEF building block for context data management which supports both the NGSI-LD and the NGSI-v2 APIs
+                    webPage: https://github.com/FIWARE/context.Orion-LD
+                    license: AGPL-3.0
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/ServiceType/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ServiceType:Orion-LD
+                    type: ServiceType
+                    name:
+                      type: Property
+                      value: Orion-LD
+                    description:
+                      type: Property
+                      value: Context Broker and CEF building block for context data management which supports both the NGSI-LD and the NGSI-v2 APIs
+                    webPage:
+                      type: Property
+                      value: https://github.com/FIWARE/context.Orion-LD
+                    license:
+                      type: Property
+                      value: AGPL-3.0
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
 components:
   schemas:
     ServiceType:
-      $ref: "https://smart-data-models.github.io/dataModel.IT/ServiceType/model.yaml#ServiceType"
-info:
-  description: |
-    Catalogued service that can be deployed in the Cloud-Edge-IoT continuum.
-  title: ServiceType
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ServiceType
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/ServiceType/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/ServiceType/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.IT/ServiceType/model.yaml#/ServiceType

@@ -1,52 +1,103 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ITTests: 
-      $ref: "https://smart-data-models.github.io/dataModel.IT/ITTests/model.yaml#/ITTests"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/ITTests/swagger.yaml
 info:
-  description:  |
-    This is the data model for representing the result of testing procedures.
   title: ITTests
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ITTests
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/ITTests/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/ITTests/examples/example-normalized.jsonld"
+  description: This is the data model for representing the result of testing procedures.
+  version: 0.0.1
+externalDocs:
+  description: ITTests data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/ITTests
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getITTestsEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ITTests
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ITTests'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/ITTests/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Tests:Tempest:23278568
+                    type: ITTests
+                    status: OK
+                    timestamp: 1645543927345
+                    elapsedTime: 1344875
+                    component: urn:ngsi-ld:CloudRegion:Noida
+                    tests:
+                    - name: test_allocate_ip
+                      result: OK
+                    - name: test_allocate_ip
+                      result: OK
+                    - name: test_object_storage
+                      result: NA
+                    - name: test_associate_io
+                      result: DISMISS
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.IT/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/ITTests/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Tests:Tempest:23278568
+                    type: ITTests
+                    status:
+                      type: Property
+                      value: OK
+                    timestamp:
+                      type: Property
+                      value: 1645543927345
+                    elapsedTime:
+                      type: Property
+                      value: 1344875
+                    component:
+                      type: Relationship
+                      value: urn:ngsi-ld:CloudRegion:Noida
+                    tests:
+                      type: Property
+                      value:
+                      - name: test_allocate_ip
+                        result: OK
+                      - name: test_object_storage
+                        result: NA
+                      - name: test_associate_ip
+                        result: DISMISS
+                      - name: test_deploy_server
+                        result: NOK
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.IT/context.jsonld
+components:
+  schemas:
+    ITTests:
+      $ref: https://smart-data-models.github.io/dataModel.IT/ITTests/model.yaml#/ITTests
