@@ -68,7 +68,7 @@ ServiceComponent:
     cliArgs:
       description: Command line arguments (in key-value format) that are needed to run the component.
       items:
-        additionalProperties: no
+        additionalProperties: false
         description: Command line argument (in key-value format, the value can be empty).
         minItems: 1
         properties:
@@ -133,7 +133,7 @@ ServiceComponent:
     envVars:
       description: Environment variables (in key-value format) that are needed to run the component.
       items:
-        additionalProperties: no
+        additionalProperties: false
         description: Environment variable (in key-value format).
         minItems: 1
         properties:
@@ -495,7 +495,7 @@ ServiceComponent:
     - isJob
   type: object
   x-derived-from: ''
-  x-disclaimer: Redistribution and use in source and binary forms...
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.IT/blob/master/ServiceComponent/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.ITinfrastructure/ServiceComponent/schema.json
   x-model-tags: ''

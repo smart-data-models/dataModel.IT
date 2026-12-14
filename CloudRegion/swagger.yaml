@@ -1,52 +1,102 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CloudRegion: 
-      $ref: "https://smart-data-models.github.io/dataModel.IT/CloudRegion/model.yaml#/CloudRegion"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/CloudRegion/swagger.yaml
 info:
-  description:  |
-    Cloud region description.
   title: CloudRegion
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CloudRegion
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/CloudRegion/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/CloudRegion/examples/example-normalized.jsonld"
+  description: Cloud region description.
+  version: 0.0.1
+externalDocs:
+  description: CloudRegion data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/CloudRegion
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCloudRegionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CloudRegion
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CloudRegion'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/CloudRegion/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CloudRegion:id:Noida
+                    type: CloudRegion
+                    cloudName: Noida
+                    pointsOfContact:
+                    - telephone: +1-401-555-1212
+                      contactType: customer service
+                    version: OpenStack Pike
+                    location:
+                      type: Point
+                      coordinates:
+                      - 9.922458
+                      - 109.478534
+                    test: urn:ngsi-ld:Tests:Tempest:23278568
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.IT/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/CloudRegion/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CloudRegion:id:Noida
+                    type: CloudRegion
+                    cloudName:
+                      type: Property
+                      value: Noida
+                    contactPoint:
+                      type: Property
+                      value:
+                      - email: theron31@quigley.net
+                      - email: qhuel@gmailo.com
+                      - email: tania88@pfeffer.com
+                      - email: salvador.jacobson@hotmalil.com
+                      - email: uriel08@blick.com
+                    version:
+                      type: Property
+                      value: OpenStack Pike
+                    location:
+                      type: Geoproperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 22.1394715
+                        - -7.100602
+                    test:
+                      type: Relationship
+                      value: urn:ngsi-ld:Tests:Tempest:23278568
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.IT/context.jsonld
+components:
+  schemas:
+    CloudRegion:
+      $ref: https://smart-data-models.github.io/dataModel.IT/CloudRegion/model.yaml#/CloudRegion

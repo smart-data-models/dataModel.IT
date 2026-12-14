@@ -1,52 +1,91 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/PowerSource/swagger.yaml
+info:
+  title: PowerSource
+  description: Power source of an Infrastructure Element.
+  version: 0.0.1
+externalDocs:
+  description: PowerSource data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/PowerSource
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPowerSourceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PowerSource
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PowerSource'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/PowerSource/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PowerSource:01
+                    type: PowerSource
+                    description: Photovoltaic panels located in Warsaw
+                    greenEnergyRatio: 0.95
+                    currentPowerGeneratorPotential: 25.5
+                    location:
+                      type: Point
+                      coordinates:
+                      - 21.01178
+                      - 52.22977
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/PowerSource/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PowerSource:01
+                    type: PowerSource
+                    description:
+                      type: Property
+                      value: Photovoltaic panels located in Warsaw
+                    greenEnergyRatio:
+                      type: Property
+                      value: 0.95
+                    currentPowerGeneratorPotential:
+                      type: Property
+                      value: 25.5
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 21.01178
+                        - 52.22977
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
 components:
   schemas:
     PowerSource:
-      $ref: "https://smart-data-models.github.io/dataModel.IT/PowerSource/model.yaml#PowerSource"
-info:
-  description: |
-    Power source of an Infrastructure Element.
-  title: PowerSource
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PowerSource
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/PowerSource/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/PowerSource/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.IT/PowerSource/model.yaml#/PowerSource

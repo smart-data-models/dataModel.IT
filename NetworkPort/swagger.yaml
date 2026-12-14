@@ -1,52 +1,75 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/NetworkPort/swagger.yaml
+info:
+  title: NetworkPort
+  description: Network port exposed by a ServiceComponent
+  version: 0.0.1
+externalDocs:
+  description: NetworkPort data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/NetworkPort
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getNetworkPortEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - NetworkPort
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/NetworkPort'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/NetworkPort/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Service:WebApp01:Component:Backend:NetworkPort:01
+                    type: NetworkPort
+                    portNumber: 443
+                    portProtocol: TCP
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/NetworkPort/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Service:WebApp01:Component:Backend:NetworkPort:01
+                    type: NetworkPort
+                    portNumber:
+                      type: Property
+                      value: 443
+                    portProtocol:
+                      type: Property
+                      value: TCP
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
 components:
   schemas:
     NetworkPort:
-      $ref: "https://smart-data-models.github.io/dataModel.IT/NetworkPort/model.yaml#NetworkPort"
-info:
-  description: |
-    Network port exposed by a ServiceComponent.
-  title: NetworkPort
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - NetworkPort
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/NetworkPort/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/NetworkPort/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.IT/NetworkPort/model.yaml#/NetworkPort

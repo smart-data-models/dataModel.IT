@@ -1,52 +1,78 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.IT/LowLevelOrchestrator/swagger.yaml
+info:
+  title: LowLevelOrchestrator
+  description: A Low Level Orchestrator of the domain, which is associated with a unique orchestration type (e.g., Kubernetes, Docker, containerd, etc.).
+  version: 0.0.1
+externalDocs:
+  description: LowLevelOrchestrator data model
+  url: https://github.com/smart-data-models/dataModel.IT/tree/master/LowLevelOrchestrator
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getLowLevelOrchestratorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - LowLevelOrchestrator
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/LowLevelOrchestrator'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/LowLevelOrchestrator/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:LowLevelOrchestrator:Cloud:Kubernetes
+                    type: LowLevelOrchestrator
+                    domain: urn:ngsi-ld:Domain:Cloud
+                    orchestrationType: Kubernetes
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.IT/LowLevelOrchestrator/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:LowLevelOrchestrator:Cloud:Kubernetes
+                    type: LowLevelOrchestrator
+                    description:
+                      type: Property
+                      value: LLO of type Kubernetes of the Domain Cloud
+                    domain:
+                      type: Relationship
+                      object: urn:ngsi-ld:Domain:Cloud
+                    orchestrationType:
+                      type: Property
+                      value: Kubernetes
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
 components:
   schemas:
     LowLevelOrchestrator:
-      $ref: "https://smart-data-models.github.io/dataModel.IT/LowLevelOrchestrator/model.yaml#LowLevelOrchestrator"
-info:
-  description: |
-    A Low Level Orchestrator of the domain, which is associated with a unique orchestration type (e.g., Kubernetes, Docker, containerd, etc.).
-  title: LowLevelOrchestrator
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - LowLevelOrchestrator
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/LowLevelOrchestrator/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.IT/LowLevelOrchestrator/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.IT/LowLevelOrchestrator/model.yaml#/LowLevelOrchestrator
