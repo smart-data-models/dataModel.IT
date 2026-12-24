@@ -1,7 +1,5 @@
 # dataModel.IT
 
-
-
 ### List of data models
 
 The following entity types are available:
@@ -19,7 +17,7 @@ The following entity types are available:
 
 - [NetworkConnection](https://github.com/smart-data-models/dataModel.IT/blob/master/NetworkConnection/README.md). Data model for a Network connection among two ServiceComponents
 
-- [NetworkPort](https://github.com/smart-data-models/dataModel.IT/blob/master/NetworkPort/README.md). Network port exposed by a ServiceComponent.
+- [NetworkPort](https://github.com/smart-data-models/dataModel.IT/blob/master/NetworkPort/README.md). Network port exposed by a ServiceComponent
 
 - [PersistentStorage](https://github.com/smart-data-models/dataModel.IT/blob/master/PersistentStorage/README.md). Persistent storage requested by a ServiceComponent.
 
@@ -31,8 +29,17 @@ The following entity types are available:
 
 - [ServiceType](https://github.com/smart-data-models/dataModel.IT/blob/master/ServiceType/README.md). Catalogued service that can be deployed in the Cloud-Edge-IoT continuum.
 
+
+
 ### Contributors
-[Link](https://github.com/smart-data-models/dataModel.IT/blob/master/CONTRIBUTORS.yaml) to the 7 current contributors.
+[Link](https://github.com/smart-data-models/dataModel.IT/blob/master/CONTRIBUTORS.yaml) to the 7 current contributors of the data models of this Subject.
+
 
 ### Contribution
-You can raise an [issue](https://github.com/smart-data-models/dataModel.IT/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.IT/pulls) on existing data models.
+You can raise an [issue](https://github.com/smart-data-models/dataModel.IT/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.IT/pulls) on existing data models
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
